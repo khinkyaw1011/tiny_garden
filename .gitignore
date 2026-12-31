@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+.DS_Store
+online
+__pycache__
+*.blend1
+# Built app: phones get it from the download page
+*.apk
+# Made by the scripts in blender/, and they store folder names of the computer
+*.blend
+.claude/settings.local.json
+.vercel
+.env*
