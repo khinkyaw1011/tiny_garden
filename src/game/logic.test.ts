@@ -5,6 +5,7 @@ import {
   harvestPlot,
   islandComplete,
   isOpen,
+  isBlooming,
   isThirsty,
   newGame,
   plantSeed,
@@ -294,7 +295,7 @@ it('can be finished from an empty garden using only earned coins', () => {
         const plot = plotsOf(game)[i]
         if (plot && isThirsty(plot)) game = waterPlot(game, i, now).state
         // The first plots collect one of each type for the secret animal, the rest earn coins.
-        if (plot && i >= plants.length) game = harvestPlot(game, i, now).state
+        if (plot && isBlooming(plot) && i >= plants.length) game = harvestPlot(game, i, now).state
         if (plotsOf(game)[i] === null) game = plantSeed(game, i, plants[i] ?? plants[0]!, now).state
         expect(game.coins).toBeGreaterThanOrEqual(0)
       }
